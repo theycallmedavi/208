@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>208</title>
+</head>
+<style>
+    *{
+        margin: 0;
+        padding: 0;
+    }
+
+    nav{
+        position: static;
+        background: orangered;
+        height: 15vh;
+        padding: 10px;
+        display: flex;
+        gap: 10%;
+        z-index: 999;
+    }
+
+    .logo{
+        color: white;
+        font-family: cursive;
+        font-size: 1.2rem;
+    }
+
+    nav ul{
+       list-style: none;
+       display: flex;
+       gap: 10%;
+    }
+
+    nav ul li{
+        position: relative;
+    }
+
+    nav ul li a{
+        display: block;
+        padding: 12px 18px;
+        text-decoration: none;
+        color: black;
+        transition: 0.7s;
+    }
+
+    nav ul li a:hover{
+        background: orange;
+    }
+
+    nav ul ul{
+        display: none;
+        position: absolute;
+        top: 50%;
+        left: 0;
+        background: rgb(208, 123, 19);
+        min-width: 180px;
+        flex-direction: column;
+        box-shadow: inset 2px 7px 7px black;
+    }
+
+    nav ul ul li{
+        width: 100%;
+    }
+
+    nav ul ul li a{
+        padding: 10px 14px;
+    }
+
+    nav ul li:hover > ul{
+        display: flex;
+        transition: 3s;
+    }
+
+    nav ul ul ul{
+        top: 0;
+        left: 100%;
+    }
+
+    .page{
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 5%;
+        height: 180vh;
+        padding: 10px;
+        background: rgb(206, 205, 205);
+    }
+
+    .men{
+        background: rgb(224, 222, 222);
+        width: 60%;
+        padding: 5px;
+        text-align: center;
+    }
+
+    .men h2{
+        font-family: 'Times New Roman', Times, serif;
+    }
+
+    .men p{
+        color: orangered;
+    }
+
+    .men p strike{
+        color: black;
+    }
+
+    .men button{
+        border: none;
+        background: orangered;
+        color: white;
+        height: 5vh;
+        width: 90%;
+    }
+
+    .men button:hover{
+        border: 1px solid black;
+        background: white;
+        color: orangered;
+        font-weight: 700;
+    }
+
+    .women{
+        background: rgb(224, 222, 222);
+        width: 60%;
+        padding: 5px;
+        text-align: center;
+    }
+
+    .women h2{
+        font-family: 'Times New Roman', Times, serif;
+    }
+
+    .women p{
+        color: orangered;
+    }
+
+    .women p strike{
+        color: black;
+    }
+
+    .women button{
+        border: none;
+        background: orangered;
+        color: white;
+        height: 5vh;
+        width: 90%;
+    }
+
+    .women button:hover{
+        border: 1px solid black;
+        background: white;
+        color: orangered;
+        font-weight: 700;
+    }
+
+    .fridge{
+        background: rgb(224, 222, 222);
+        width: 60%;
+        padding: 5px;
+        text-align: center;
+    }
+
+    .fridge h2{
+        font-family: 'Times New Roman', Times, serif;
+    }
+
+    .fridge img{
+        height: 50%;
+    }
+
+    .fridge p{
+        color: orangered;
+    }
+
+    .fridge p strike{
+        color: black;
+    }
+
+    .fridge button{
+        border: none;
+        background: orangered;
+        color: white;
+        height: 5vh;
+        width: 90%;
+    }
+
+    .fridge button:hover{
+        border: 1px solid black;
+        background: white;
+        color: orangered;
+        font-weight: 700;
+    }
+
+    .car{
+        background: rgb(224, 222, 222);
+        width: 70%;
+        padding: 5px;
+        text-align: center;
+    }
+
+    .car h2{
+        font-family: 'Times New Roman', Times, serif;
+    }
+
+    .car img{
+        height: 40%;
+    }
+
+    .car p{
+        color: orangered;
+    }
+
+    .car p strike{
+        color: black;
+    }
+
+    .car button{
+        border: none;
+        background: orangered;
+        color: white;
+        height: 5vh;
+        width: 90%;
+    }
+
+    .car button:hover{
+        border: 1px solid black;
+        background: white;
+        color: orangered;
+        font-weight: 700;
+    }
+
+    .free{
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 1%;
+    }
+
+    .free button{
+        border: none;
+        background: orangered;
+        color: white;
+        height: 5vh;
+        border-radius: 7px;
+    }
+
+    .logo1 button{
+        margin-left: 45%;
+        border: none;
+        background: orangered;
+        color: white;
+        height: 6vh;
+        border-radius: 7px;
+        width: 10%;
+    }
+
+    footer{
+        display: flex;
+        height: 35vh;
+        background: rgb(224, 222, 222);
+        gap: 10%;
+        padding: 10px;
+    }
+
+    .left ul{
+        list-style: none;
+    }
+
+    .left ul li a{
+        text-decoration: none;
+        color: rgb(68, 66, 66);
+        font-size: 1.2rem;
+    }
+
+    .middle ul{
+        list-style: none;
+    }
+
+    .middle ul li a{
+        text-decoration: none;
+        color: rgb(68, 66, 66);
+        font-size: 1.2rem;
+    }
+
+    .right ul{
+        list-style: none;
+    }
+
+    .right ul li a{
+        text-decoration: none;
+        color: rgb(68, 66, 66);
+        font-size: 1.2rem;
+    }
+</style>
+<body>
+    <nav>
+        <div class="logo">
+            <h1>DAV!R</h1>
+        </div>
+        <ul>
+            <li><a href="">Home</a></li>
+            <li><a href="">Products</a></li>
+                
+             <li>
+                 <a href="">Accessories</a>
+                <ul>
+                <li>
+                    <a href="">Men</a>
+                    <ul>
+                        <li><a href="">Men's Shirt</a></li>
+                        <li><a href="">Men's Trouser</a></li>
+                        <li><a href="">Men's Hoodies</a></li>
+                    </ul>
+                </li>
+                <li>
+                    <a href="">Women</a>
+                    <ul>
+                        <li><a href="">Women's Shirt</a></li>
+                        <li><a href="">Women's Trouser</a></li>
+                        <li><a href="">Women's Hoodies</a></li>
+                    </ul>
+                    </li>
+                    <li><a href="">Children Wears</a></li>
+                </ul>
+            <li>
+                <a href="">Electronics</a>
+                <ul>
+                    <li><a href="">Refrigerators</a></li>
+                    <li><a href="">Electric Fans</a></li>
+                    <li><a href="">Smart TVs</a></li>
+                </ul>
+            </li>
+            <li><a href="">Jewelry</a></li>
+        </ul>
+    </nav>
+
+    <!--hero section-->
+    <section class="page">
+        <div class="men">
+            <h2>Men Hoodie</h2><br>
+            <img src="./images/hoodie.jpg" alt=""><br><br>
+            <p>#8,999.90 <strike>#14,999.90</strike></p><br>
+            <button>Add to Cart</button>
+        </div>
+        <div class="women">
+            <h3>Women Shirt</h3><br>
+            <img src="./images/shirt.jpg" alt=""><br><br>
+            <p>#2,599.90 <strike>#6,599.90</strike></p><br>
+            <button>Add to Cart</button>
+        </div>
+        <div class="fridge">
+            <h4>Refrigerator</h4><br>
+            <img src="./images/fridge.jpg" alt=""><br><br>
+            <p>#100,999.99 <strike>#140,999.99</strike></p><br>
+            <button>Add to Cart</button>
+        </div>
+        <div class="car">
+            <h4>BMW M5 COMPETITIOn</h4><br>
+            <img src="./images/download (1).jpg" alt=""><br><br>
+            <p>#27,900,999.90 <strike>#29,900,999.90</strike></p><br>
+            <button>Add to Cart</button>
+        </div>
+        <div class="men">
+            <h2>Men Hoodie</h2><br>
+            <img src="./images/hoodie.jpg" alt=""><br><br>
+            <p>#8,999.90 <strike>#14,999.90</strike></p><br>
+            <button>Add to Cart</button>
+        </div>
+        <div class="women">
+            <h3>Women Shirt</h3><br>
+            <img src="./images/shirt.jpg" alt=""><br><br>
+            <p>#2,599.90 <strike>#6,599.90</strike></p><br>
+            <button>Add to Cart</button>
+        </div>
+        <div class="fridge">
+            <h4>Refrigerator</h4><br>
+            <img src="./images/fridge.jpg" alt=""><br><br>
+            <p>#100,999,99 <strike>#140,999.99</strike></p><br>
+            <button>Add to Cart</button>
+        </div>
+        <div class="car">
+            <h4>BMW M5 COMPETITIOn</h4><br>
+            <img src="./images/download (1).jpg" alt=""><br><br>
+            <p>#27,900,999.90 <strike>#29,900,999.90</strike></p><br>
+            <button>Add to Cart</button>
+        </div>
+        <div class="men">
+            <h2>Men Hoodie</h2><br>
+            <img src="./images/hoodie.jpg" alt=""><br><br>
+            <p>#8,999.90 <strike>#14,999.90</strike></p><br>
+            <button>Add to Cart</button>
+        </div>
+        <div class="women">
+            <h3>Women Shirt</h3><br>
+            <img src="./images/shirt.jpg" alt=""><br><br>
+            <p>#2,599.90 <strike>#6,599.90</strike></p><br>
+            <button>Add to Cart</button>
+        </div>
+        <div class="fridge">
+            <h4>Refrigerator</h4><br>
+            <img src="./images/fridge.jpg" alt=""><br><br>
+            <p>#100,999,99 <strike>#140,999.99</strike></p><br>
+            <button>Add to Cart</button>
+        </div>
+        <div class="car">
+            <h4>BMW M5 COMPETITIOn</h4><br>
+            <img src="./images/download (1).jpg" alt=""><br><br>
+            <p>#27,900,999.90 <strike>#29,900,999.90</strike></p><br>
+            <button>Add to Cart</button>
+        </div>
+    </section><br>
+
+
+    <div class="free">
+        <button>FREE GIFTS</button>
+        <button>FREE GIFTS</button>
+        <button>FREE GIFTS</button>
+        <button>FREE GIFTS</button>
+        <button>FREE GIFTS</button>
+        <button>FREE GIFTS</button>
+        <button>FREE GIFTS</button>
+        <button>FREE GIFTS</button>
+        <button>FREE GIFTS</button>
+        <button>FREE GIFTS</button>
+        <button>FREE GIFTS</button>
+        <button>FREE GIFTS</button>
+        <button>FREE GIFTS</button>
+        <button>FREE GIFTS</button>
+        <button>FREE GIFTS</button>
+    </div>
+    
+    <br><br>
+    <div class="logo1">
+    <button>See More &nbsp;&#9660;</button>
+    </div>
+    <br><br>
+
+    <!--footer-->
+    <footer>
+        <div class="left">
+            <h1>Company Information</h1><br>
+            <ul>
+                <li><a href="">About Temu</a></li>
+                <li><a href="">Affliate & Influencer Program</a></li>
+                <li><a href="">Contact Us</a></li>
+                <li><a href="">Careers</a></li>
+                <li><a href="">Press</a></li>
+            </ul>
+        </div>
+        <div class="middle">
+            <h1>Customer Service</h1><br>
+            <ul>
+                <li><a href="">Return and Refund Policy</a></li>
+                <li><a href="">Intellectual Property Policy</a></li>
+                <li><a href="">Shipping info</a></li>
+                <li><a href="">Report suspicious activity</a></li>
+            </ul> 
+        </div>
+        <div class="right">
+            <h2>Help</h2><br>
+            <ul>
+                <li><a href="">Support center & FAQ</a></li>
+                <li><a href="">Safety Center</a></li>
+                <li><a href="">Temu purchase protection</a></li>
+                <li><a href="">Sitemap</a></li>
+                <li><a href="">Partner with Temu</a></li>
+            </ul>
+        </div>
+    </footer>
+</body>
+</html>
